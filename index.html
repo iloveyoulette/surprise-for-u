@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FOR YOU 😊</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            min-height: 100vh;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: Arial Black, sans-serif;
+        }
+
+        /* UNANG MAKIKITA */
+        .start {
+            text-align: center;
+            cursor: pointer;
+        }
+        .start-text {
+            color: #ff0000;
+            font-size: 60px;
+            font-weight: bold;
+            text-shadow: 0 0 20px #ff0000;
+            animation: blink 0.8s infinite alternate;
+        }
+        @keyframes blink { 0% {opacity:1;} 100% {opacity:0.2;} }
+
+        /* VIDEO - WALANG PINDUTAN */
+        .video-box { display: none; width: 100vw; height: 100vh; }
+        video { width: 100%; height: 100%; object-fit: cover; border: none; }
+
+        /* PAG NAKA CLICK */
+        .show .start { display: none; }
+        .show .video-box { display: block; }
+    </style>
+</head>
+<body>
+
+<div id="main">
+    <div class="start" onclick="playVid()">
+        <p class="start-text">CLICK THIS</p>
+    </div>
+
+    <div class="video-box">
+        <video id="vid" autoplay loop playsinline>
+            <source src="video.mp4" type="video/mp4">
+        </video>
+    </div>
+</div>
+
+<script>
+    function playVid() {
+        document.getElementById('main').classList.add('show');
+        document.getElementById('vid').play();
+    }
+</script>
+
+</body>
+</html>
